@@ -339,4 +339,61 @@ EXPERIÊNCIA CYBERPUNK FUTURISTA
 <button class="btn-voltar-cat" onclick="voltarHome()" style="border-color:#00f6ff;color:#00f6ff">⌂ Voltar para página inicial</button>
 </div>
 </div>
-<div class="overlay" id="cadastr
+div class="overlay" id="cadastroOverlay">
+<div class="form-container">
+<h1>Cadastro de Usuário</h1>
+<form id="formCadastro">
+<label>Nome Completo</label><input type="text" id="nome" required>
+<label>Endereço</label><input type="text" id="endereco" required>
+<label>RG</label><input type="text" id="rg" required>
+<label>CPF</label><input type="text" id="cpf" required>
+<label>Celular / WhatsApp</label><input type="tel" id="celular" required>
+<label>E-mail</label><input type="email" id="email" required>
+<label>Senha</label><input type="password" id="senha" required>
+<button type="submit">Cadastrar</button>
+</form>
+<button class="voltar" onclick="fecharCadastro()">Voltar</button>
+</div>
+</div>
+<div class="overlay" id="contaOverlay">
+<div class="account-container">
+<h1>Minha Conta</h1>
+<div id="loginArea">
+<label>E-mail</label><input type="email" id="loginEmail" placeholder="Digite seu e-mail">
+<label>Senha</label><input type="password" id="loginSenha" placeholder="Digite sua senha">
+<button id="btnLogin">Entrar</button>
+</div>
+<div id="usuarioArea" style="display:none">
+<p id="boasvindas"></p>
+<div id="dadosConta"></div>
+<button id="btnLogout">Sair</button>
+</div>
+<button class="voltar" onclick="fecharConta()">Voltar</button>
+</div>
+</div>
+<script>
+document.getElementById('btnLogin').addEventListener('click', async ()=>{
+  const email=document.getElementById('loginEmail').value;
+  const senha=document.getElementById('loginSenha').value;
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password:senha});
+  if(error){alert('Erro no login: '+error.message);return;}
+  abrirConta();
+});
+document.getElementById('btnLogout').addEventListener('click', async ()=>{
+  await supabaseClient.auth.signOut();
+  document.getElementById('usuarioArea').style.display='none';
+  document.getElementById('loginArea').style.display='block';
+});
+document.getElementById('formCadastro').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const nome=document.getElementById('nome').value;
+  const email=document.getElementById('email').value;
+  const senha=document.getElementById('senha').value;
+  const {error}=await supabaseClient.auth.signUp({email,password:senha,options:{data:{nome:nome}}});
+  if(error){alert('Erro no cadastro: '+error.message);return;}
+  alert('Cadastro realizado com sucesso!');
+  fecharCadastro();
+});
+</script>
+</body>
+</html>
