@@ -96,7 +96,12 @@ html,body{
   align-items:center;
   color:#fff;
   background:rgba(0,0,0,.3);
-  cursor:pointer
+  cursor:pointer;
+  transition:0.3s
+}
+.botao-loja:hover{
+  background:rgba(0,255,255,0.1);
+  box-shadow:0 0 10px #00f6ff
 }
 .botao-loja img{
   width:60px;
@@ -105,6 +110,69 @@ html,body{
   border-radius:8px;
   padding:4px;
   object-fit:contain
+}
+/* Estilos das categorias */
+.overlay-categorias{
+  position:fixed;
+  inset:0;
+  background:rgba(2,5,10,0.94);
+  backdrop-filter:blur(6px);
+  z-index:999;
+  display:none;
+  flex-direction:column;
+  overflow-y:auto;
+  padding:20px
+}
+.categorias-header{
+  width:100%;
+  max-width:800px;
+  text-align:center;
+  padding:20px 0;
+  border-bottom:1px solid rgba(0,246,255,0.2);
+  margin-bottom:10px
+}
+.categorias-header h2{
+  font-size:22px;
+  margin:10px 0;
+  color:#00f6ff;
+  text-shadow:0 0 10px #00f6ff
+}
+.categorias-lista{
+  width:100%;
+  max-width:800px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:10px 0 40px 0
+}
+.cat-item{
+  width:100%;
+  padding:14px 18px;
+  background:rgba(0,0,0,0.35);
+  border:2px solid #00f6ff;
+  border-radius:12px;
+  color:#fff;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+  text-align:left
+}
+.cat-item:hover{
+  background:rgba(0,255,255,0.15);
+  transform:translateX(4px)
+}
+.btn-voltar{
+  margin:20px auto;
+  padding:12px 24px;
+  border-radius:10px;
+  border:1px solid #ff00ff;
+  background:transparent;
+  color:#ff00ff;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:15px;
+  display:block
 }
 @media(max-width:360px){
   .botoes-mobile{
@@ -115,10 +183,18 @@ html,body{
     bottom:32px;
     font-size:10.5px
   }
+  .categorias-header h2{
+    font-size:18px
+  }
+  .cat-item{
+    padding:12px 15px;
+    font-size:14px
+  }
 }
 </style>
 </head>
 <body>
+
 <div class="fachada-mobile">
   <div class="fachada-bg">
     <img src="fachada.png" alt="Fachada BDV">
@@ -138,32 +214,30 @@ html,body{
       cyberpunk futurista
     </div>
   </div>
+
   <div class="painel-mobile">
-    <div class="botao-loja" onclick="window.open('#','_blank')">
+    <!-- MERCADO LIVRE -->
+    <div class="botao-loja" onclick="abrirCategorias('mercadolivre')">
       <img src="logomarca-mercadolivre.png" alt="ML">
       <span>Mercado Livre</span>
     </div>
-    <div class="botao-loja">
+
+    <!-- MAGALU -->
+    <div class="botao-loja" onclick="abrirCategorias('magalu')">
       <img src="logomarca-magalu.png" alt="Magalu">
       <span>Magalu</span>
     </div>
-    <div class="botao-loja">
+
+    <!-- AMAZON -->
+    <div class="botao-loja" onclick="abrirCategorias('amazon')">
       <img src="logomarca-amazon.jpg" alt="Amazon">
       <span>Amazon</span>
     </div>
-    <div class="botao-loja">
+
+    <!-- SHOPEE -->
+    <div class="botao-loja" onclick="abrirCategorias('shopee')">
       <img src="logomarca-Shopee.jpg" alt="Shopee">
       <span>Shopee</span>
     </div>
-    <div class="botao-loja">
-      <img src="logomarca-shein.png" alt="Shein">
-      <span>Shein</span>
-    </div>
-    <div class="botao-loja">
-      <img src="logomarca-jequiti.png" alt="Jequiti">
-      <span>Jequiti</span>
-    </div>
-  </div>
-</div>
-</body>
-</html>
+
+    <!-- PINTEREST
