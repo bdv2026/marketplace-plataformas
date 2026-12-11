@@ -7,24 +7,16 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>B.D.V. Shopping Virtual - Mobile</title>
-<link rel="icon" type="image/png" href="./icon-192.png?v=7">
-<link rel="manifest" href="./manifest.json?v=7">
+<link rel="icon" type="image/png" href="./icon-192.png?v=8">
+<link rel="manifest" href="./manifest.json?v=8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#050608;color:#00f6ff;min-height:100vh;overflow-x:hidden}
-body {
-  background:
-    linear-gradient(to right, rgba(0, 5, 10, 0.55), rgba(0, 5, 10, 0.65)),
-    url('fundo-cyberpunk-dredd.jpg') center center / cover no-repeat fixed;
-}
-
+body{font-family:Arial,sans-serif;background:#050608;color:#00f6ff;min-height:100vh;overflow-x:hidden;background:linear-gradient(to right, rgba(0, 5, 10, 0.55), rgba(0, 5, 10, 0.65)), url('fundo-cyberpunk-dredd.jpg') center center / cover no-repeat fixed}
 .fachada-area{width:100%;padding:20px 0;display:flex;justify-content:center;align-items:center}
 .fachada-area img{width:100%;max-width:400px;height:auto;display:block}
-
 .bloco{width:90%;max-width:360px;margin:8px auto;padding:14px;border-radius:14px;background:rgba(0,0,0,0.4);border:1px solid rgba(0,255,255,0.35);box-shadow:0 0 12px rgba(0,255,255,0.25),0 0 20px rgba(255,0,255,0.18);font-size:15px;text-align:center;font-weight:bold;color:#00f6ff;cursor:pointer;transition:0.2s}
 .bloco:active{transform:scale(0.98)}
 .bloco-unico{width:90%;max-width:360px;margin:16px auto;padding:20px;border-radius:14px;background:rgba(0,0,0,0.45);border:2px solid #00f6ff;box-shadow:0 0 12px #00f6ff,0 0 24px #00f6ff, inset 0 0 10px rgba(0,246,255,0.2);font-size:14px;line-height:1.6;text-align:center}
-
 .buscador-container{width:90%;max-width:400px;margin:16px auto}
 .buscador-titulo{text-align:center;color:#fff;margin-bottom:10px;font-size:15px;text-shadow:0 0 8px #00f6ff}
 .buscador-input-area{display:flex;gap:10px;flex-wrap:wrap}
@@ -36,13 +28,11 @@ body {
 .resultado-plataforma{width:100%;padding:12px 16px;background:rgba(0,0,0,0.35);border:2px solid #00f6ff;border-radius:10px;color:#fff;cursor:pointer;display:flex;align-items:center;gap:10px;transition:0.2s}
 .resultado-plataforma:hover{background:rgba(0,255,255,0.15)}
 .resultado-plataforma img{width:36px;height:28px;object-fit:contain;background:rgba(255,255,255,0.9);border-radius:6px;padding:3px}
-
 .painel-lateral{width:90%;max-width:400px;margin:0 auto 40px;display:flex;flex-direction:column;gap:12px}
 .painel-lateral h3{text-align:center;margin:10px 0;color:#fff;font-size:16px}
 .botao-loja{width:100%;min-height:72px;border-radius:18px;background:rgba(0,0,0,0.45);border:2px solid #00f6ff;display:flex;align-items:center;gap:14px;padding:12px 16px;color:#fff;transition:0.3s;cursor:pointer;box-shadow:0 0 10px #00f6ff,0 0 20px rgba(0,246,255,0.25)}
 .botao-loja:active{transform:scale(0.98)}
 .botao-loja img{width:60px;height:44px;object-fit:contain;background:rgba(255,255,255,0.9);border-radius:8px;padding:4px}
-
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);display:none;justify-content:center;align-items:center;z-index:9999;padding:20px;overflow-y:auto}
 .form-container{background:rgba(255,255,255,0.95);padding:30px;border-radius:10px;width:90%;max-width:500px;color:black;max-height:90vh;overflow-y:auto}
 .form-container label{display:block;margin-top:10px;font-weight:bold}
@@ -50,8 +40,10 @@ body {
 .form-container button{margin-top:20px;padding:10px;background:#4CAF50;color:white;border:none;border-radius:5px;width:100%;font-size:16px;cursor:pointer}
 .voltar{background:#f44336!important}
 .account-container{background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);padding:30px;border-radius:10px;width:90%;max-width:500px;text-align:center;color:white;max-height:90vh;overflow-y:auto}
+.account-container label{display:block;margin-top:10px;text-align:left;font-weight:bold}
+.account-container input{width:100%;padding:8px;margin-top:5px;border:1px solid #ccc;border-radius:5px}
+.account-container button{margin-top:15px;padding:10px;background:#4CAF50;color:white;border:none;border-radius:5px;width:100%;font-size:16px;cursor:pointer}
 .info{background:rgba(255,255,255,0.1);padding:10px;margin:10px 0;border-radius:5px;text-align:left}
-
 #categoriasOverlay{flex-direction:column;background:rgba(2,5,10,0.94);backdrop-filter:blur(6px);overflow-y:auto;justify-content:flex-start;align-items:center;padding-top:20px}
 .categorias-header{width:100%;max-width:800px;text-align:center;padding:20px 0;border-bottom:1px solid rgba(0,246,255,0.2);margin-bottom:10px}
 .categorias-header h2{font-size:22px;margin:10px 0;color:#00f6ff;text-shadow:0 0 10px #00f6ff}
@@ -62,48 +54,117 @@ body {
 .btn-voltar-cat{padding:12px 24px;border-radius:10px;border:1px solid #ff00ff;background:transparent;color:#ff00ff;cursor:pointer;font-weight:bold;margin:10px}
 .btn-home-busca{padding:12px 24px;border-radius:10px;border:1px solid #00f6ff;background:transparent;color:#00f6ff;cursor:pointer;font-weight:bold;margin-top:15px}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2?v=7"></script>
 <script>
-const supabaseUrl="https://vbmxtscxcrrwslyhezwt.supabase.co";
-const supabaseKey="sb_publishable_KfIOiYkJHDY8yZbs7ggFTw_hFh8nKAt";
-const supabaseClient=supabase.createClient(supabaseUrl,supabaseKey);
+const u = (dominio, caminho) => ["ht","tps://",dominio,caminho].join("");
+document.write('<scr'+'ipt src="' + u('cdn.jsdelivr.net','/npm/@supabase/supabase-js@2?v=8') + '"></scr'+'ipt>');
+</script>
+<script>
+const supabaseUrl = u("vbmxtscxcrrwslyhezwt.supabase.co", "");
+const supabaseKey = "sb_publishable_KfIOiYkJHDY8yZbs7ggFTw_hFh8nKAt";
+const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
 
 const afiliado = {
-  mercadolivre: { linkBase: "https://meli.la/2qu3xa4", busca: "https://meli.la/2qu3xa4?url=https://lista.mercadolivre.com.br/" },
-  magalu: { linkBase: "https://www.magazinevoce.com.br/magazinein_1479585/", busca: "https://www.magazinevoce.com.br/magazinein_1479585/busca/" },
-  amazon: { linkBase: "https://amzn.to/42GTYKE", busca: "https://amzn.to/42GTYKE?url=https://www.amazon.com.br/s?k=" },
+  mercadolivre: {
+    linkBase: u("meli.la", "/2qu3xa4"),
+    mattTool: "",
+    mattWord: "",
+    busca: u("https://mercadolivre.com.br", "/")
+  },
+  magalu: {
+    linkBase: u("https://magazinevoce.com.br", "/magazinein_1479585/"),
+    busca: u("https://magazinevoce.com.br", "/magazinein_1479585/busca/")
+  },
+  amazon: {
+    linkBase: u("amzn.to", "/42GTYKE"),
+    tag: "",
+    busca: u("https://amazon.com.br", "/s?k=")
+  },
   shopee: {
-    busca: "https://shopee.com.br/search?keyword=",
+    linkBase: u("https://shopee.com.br", "/3VkhCCPWek"),
+    affiliateId: "",
+    busca: u("shopee.com.br", "/search?keyword="),
     categorias: {
-      "Ofertas Relâmpago": "https://s.shopee.com.br/3VkhCCPWek",
-      "Moda Feminina": "https://s.shopee.com.br/3LRGztQ9zj",
-      "Moda Masculina": "https://s.shopee.com.br/4VdEO2Licy",
-      "Celulares e Acessórios": "https://s.shopee.com.br/4LJoBjMLxx",
-      "Casa e Decoração": "https://s.shopee.com.br/4B0NzQMzIw",
-      "Beleza e Saúde": "https://s.shopee.com.br/5AsvNhOaLI",
-      "Bebês e Crianças": "https://s.shopee.com.br/50ZVBOPDgH",
-      "Esportes e Lazer": "https://s.shopee.com.br/4qG4z5Pr1G",
-      "Brinquedos e Hobbies": "https://s.shopee.com.br/4fwemmQUMF",
-      "Automotivo": "https://s.shopee.com.br/4VdEaTR7hE",
-      "Ferramentas e Casa": "https://s.shopee.com.br/AKb1YjEs06",
-      "Pet Shop": "https://s.shopee.com.br/AUuRl2EEf9",
-      "Supermercado": "https://s.shopee.com.br/BUFS2rZdA",
-      "Livros": "https://s.shopee.com.br/1ApFjsCy9"
+      "Ofertas Relâmpago": u("https://shopee.com.br", "/3VkhCCPWek"),
+      "Moda Feminina": u("https://shopee.com.br", "/3LRGztQ9zj"),
+      "Moda Masculina": u("https://shopee.com.br", "/4VdEO2Licy"),
+      "Celulares e Acessórios": u("https://shopee.com.br", "/4LJoBjMLxx"),
+      "Casa e Decoração": u("https://shopee.com.br", "/4B0NzQMzIw"),
+      "Beleza e Saúde": u("https://shopee.com.br", "/5AsvNhOaLI"),
+      "Bebês e Crianças": u("https://shopee.com.br", "/50ZVBOPDgH"),
+      "Esportes e Lazer": u("https://shopee.com.br", "/4qG4z5Pr1G"),
+      "Brinquedos e Hobbies": u("https://shopee.com.br", "/4fwemmQUMF"),
+      "Automotivo": u("https://shopee.com.br", "/4VdEaTR7hE"),
+      "Ferramentas e Casa": u("https://shopee.com.br", "/AKb1YjEs06"),
+      "Pet Shop": u("https://shopee.com.br", "/AUuRl2EEf9"),
+      "Supermercado": u("https://shopee.com.br", "/BUFS2rZdA"),
+      "Livros": u("https://shopee.com.br", "/1ApFjsCy9")
     }
   },
-  pinterest: { perfil: "https://br.pinterest.com/rodrigoarqbeltrao/", busca: "https://br.pinterest.com/search/pins/?q=" },
-  tiktok: { busca: "https://www.tiktok.com/search?q=" }
+  pinterest: {
+    perfil: u("https://pinterest.com", "/rodrigoarqbeltrao/"),
+    busca: u("https://pinterest.com", "/search/pins/?q=")
+  },
+  tiktok: {
+    busca: u("https://tiktok.com", "/search?q=")
+  }
 };
+function gerarUrlAmazon(termo) {
+  if (afiliado.amazon.tag) {
+    return `${afiliado.amazon.busca}${encodeURIComponent(termo)}&tag=${afiliado.amazon.tag}`;
+  }
+  return afiliado.amazon.linkBase;
+}
+
+function gerarUrlMercadoLivre(slugOuTermo, isBusca = false) {
+  if (afiliado.mercadolivre.mattTool) {
+    const base = isBusca
+      ? `${afiliado.mercadolivre.busca}${encodeURIComponent(slugOuTermo)}`
+      : `${afiliado.mercadolivre.busca}${slugOuTermo}`;
+    return `${base}?matt_tool=${afiliado.mercadolivre.mattTool}&matt_word=${afiliado.mercadolivre.mattWord}`;
+  }
+  return afiliado.mercadolivre.linkBase;
+}
+
+function gerarUrlShopeeBusca(termo) {
+  if (afiliado.shopee.affiliateId) {
+    return `${afiliado.shopee.busca}${encodeURIComponent(termo)}&af_siteid=0&pid=${afiliado.shopee.affiliateId}`;
+  }
+  return afiliado.shopee.linkBase;
+}
 
 const plataformas = {
-  mercadolivre: { nome: "Mercado Livre", logo: "logomarca-mercadolivre.png?v=5", cats: ["Ofertas do dia","Celulares e Telefones","Informática","Eletrodomésticos","TV e Vídeo","Áudio","Casa, Móveis e Decoração","Ferramentas e Construção","Moda Masculina","Moda Feminina","Esportes e Fitness","Beleza e Cuidado Pessoal","Brinquedos e Hobbies","Bebês","Automotivo","Supermercado","Livros","Pet Shop"] },
-  magalu: { nome: "Magalu", logo: "logomarca-magalu.png?v=5", cats: ["Smartphones","Informática","TVs","Eletrodomésticos","Móveis","Casa e Decoração","Moda Feminina","Moda Masculina","Calçados","Esporte e Lazer","Beleza e Perfumaria","Brinquedos","Ferramentas","Automotivo","Pet Shop","Alimentos e Bebidas","Livros","Papelaria"] },
-  amazon: { nome: "Amazon", logo: "logomarca-amazon.jpg?v=5", cats: ["Mais Vendidos","Ofertas do Dia","Eletrônicos","Computadores e Informática","Casa e Cozinha","Livros","Moda Feminina","Moda Masculina","Beleza","Cuidados Pessoais","Esportes e Fitness","Brinquedos e Jogos","Ferramentas e Construção","Jardim e Piscina","Automotivo","Alimentos e Bebidas","Pet Shop","Games"] },
-  shopee: { nome: "Shopee", logo: "logomarca-Shopee.jpg?v=5", cats: Object.keys(afiliado.shopee.categorias), afiliados: afiliado.shopee.categorias },
-  pinterest: { nome: "Pinterest", logo: "logomarca-pinterest.png?v=5", cats: ["BDV Multiplataformas","Moda Feminina","Decoração Casa","Ideias de Unhas","Cabelos e Penteados","Maquiagem","Receitas Fáceis","DIY Faça Você Mesmo","Tatuagens","Festa e Aniversário","Looks do Dia","Viagem e Turismo","Frases e Inspiração"] },
-  tiktok: { nome: "TikTok", logo: "logomarca-tiktok.png?v=5", cats: ["Trends Virais","Dancinhas do Momento","Receitas Virais","Moda Feminina","Beleza e Maquiagem","Vídeos de Humor","Futebol","Músicas Virais","Life Hacks","Decoração","Motivação","Pets Fofos"] }
+  mercadolivre: {
+    nome: "Mercado Livre",
+    logo: "logomarca-mercadolivre.png?v=5",
+    cats: ["Ofertas do dia","Celulares e Telefones","Informática","Eletrodomésticos","TV e Vídeo","Áudio","Casa, Móveis e Decoração","Ferramentas e Construção","Moda Masculina","Moda Feminina","Esportes e Fitness","Beleza e Cuidado Pessoal","Brinquedos e Hobbies","Bebês","Automotivo","Supermercado","Livros","Pet Shop"]
+  },
+  magalu: {
+    nome: "Magalu",
+    logo: "logomarca-magalu.png?v=5",
+    cats: ["Smartphones","Informática","TVs","Eletrodomésticos","Móveis","Casa e Decoração","Moda Feminina","Moda Masculina","Calçados","Esporte e Lazer","Beleza e Perfumaria","Brinquedos","Ferramentas","Automotivo","Pet Shop","Alimentos e Bebidas","Livros","Papelaria"]
+  },
+  amazon: {
+    nome: "Amazon",
+    logo: "logomarca-amazon.jpg?v=5",
+    cats: ["Mais Vendidos","Ofertas do Dia","Eletrônicos","Computadores e Informática","Casa e Cozinha","Livros","Moda Feminina","Moda Masculina","Beleza","Cuidados Pessoais","Esportes e Fitness","Brinquedos e Jogos","Ferramentas e Construção","Jardim e Piscina","Automotivo","Alimentos e Bebidas","Pet Shop","Games"]
+  },
+  shopee: {
+    nome: "Shopee",
+    logo: "logomarca-Shopee.jpg?v=5",
+    cats: Object.keys(afiliado.shopee.categorias),
+    afiliados: afiliado.shopee.categorias
+  },
+  pinterest: {
+    nome: "Pinterest",
+    logo: "logomarca-pinterest.png?v=5",
+    cats: ["BDV Multiplataformas","Moda Feminina","Decoração Casa","Ideias de Unhas","Cabelos e Penteados","Maquiagem","Receitas Fáceis","DIY Faça Você Mesmo","Tatuagens","Festa e Aniversário","Looks do Dia","Viagem e Turismo","Frases e Inspiração"]
+  },
+  tiktok: {
+    nome: "TikTok",
+    logo: "logomarca-tiktok.png?v=5",
+    cats: ["Trends Virais","Dancinhas do Momento","Receitas Virais","Moda Feminina","Beleza e Maquiagem","Vídeos de Humor","Futebol","Músicas Virais","Life Hacks","Decoração","Motivação","Pets Fofos"]
+  }
 };
-
 let plataformaAtual = null;
 
 function abrirPlataforma(id){
@@ -127,9 +188,11 @@ function abrirCategoria(catNome){
   if(!plataformaAtual) return;
   let url = "";
   const nome = plataformaAtual.nome;
+
   if(nome === "Pinterest"){
-    if(catNome === "BDV Multiplataformas") url = afiliado.pinterest.perfil;
-    else {
+    if(catNome === "BDV Multiplataformas"){
+      url = afiliado.pinterest.perfil;
+    } else {
       let slug = catNome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
       url = afiliado.pinterest.perfil + slug + "/";
     }
@@ -139,14 +202,16 @@ function abrirCategoria(catNome){
     let slug = catNome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
     url = afiliado.magalu.busca + slug + "/";
   } else if(nome === "Amazon"){
-    url = afiliado.amazon.busca + encodeURIComponent(catNome);
+    url = gerarUrlAmazon(catNome);
   } else if(nome === "Mercado Livre"){
     let slug = catNome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
-    url = afiliado.mercadolivre.busca + slug;
+    url = gerarUrlMercadoLivre(slug, false);
+  } else if(nome === "TikTok"){
+    url = afiliado.tiktok.busca + encodeURIComponent(catNome);
   }
-  window.open(url, '_blank');
-}
 
+  if(url) window.open(url, '_blank', 'noopener,noreferrer');
+}
 function fecharCategorias(){document.getElementById('categoriasOverlay').style.display='none'}
 function voltarHome(){
   document.getElementById('categoriasOverlay').style.display='none';
@@ -161,10 +226,18 @@ async function abrirConta(){
   document.getElementById('contaOverlay').style.display='flex';
   const {data:{user}} = await supabaseClient.auth.getUser();
   if(user){
+    const meta = user.user_metadata || {};
     document.getElementById('loginArea').style.display='none';
     document.getElementById('usuarioArea').style.display='block';
-    document.getElementById('boasvindas').innerText="Bem-vindo, "+(user.user_metadata?.nome||"Usuário")+"!";
-    document.getElementById('dadosConta').innerHTML=`<div class="info">Nome: ${user.user_metadata?.nome||"-"}</div><div class="info">E-mail: ${user.email||"-"}</div>`;
+    document.getElementById('boasvindas').innerText="Bem-vindo, "+(meta.nome||"Usuário")+"!";
+    document.getElementById('dadosConta').innerHTML=`
+      <div class="info"><strong>Nome:</strong> ${meta.nome||"-"}</div>
+      <div class="info"><strong>E-mail:</strong> ${user.email||"-"}</div>
+      <div class="info"><strong>Celular / WhatsApp:</strong> ${meta.celular||"-"}</div>
+      <div class="info"><strong>CPF:</strong> ${meta.cpf||"-"}</div>
+      <div class="info"><strong>RG:</strong> ${meta.rg||"-"}</div>
+      <div class="info"><strong>Endereço:</strong> ${meta.endereco||"-"}</div>
+    `;
   }else{
     document.getElementById('loginArea').style.display='block';
     document.getElementById('usuarioArea').style.display='none';
@@ -178,18 +251,18 @@ function realizarBusca(){
   const resultadosDiv = document.getElementById('buscadorResultados');
   resultadosDiv.innerHTML = '';
   const lista = [
-    {id:'mercadolivre', nome:'Mercado Livre', logo:'logomarca-mercadolivre.png?v=5', url:afiliado.mercadolivre.busca + encodeURIComponent(termo)},
-    {id:'magalu', nome:'Magalu', logo:'logomarca-magalu.png?v=5', url:afiliado.magalu.busca + encodeURIComponent(termo) + '/'},
-    {id:'amazon', nome:'Amazon', logo:'logomarca-amazon.jpg?v=5', url:afiliado.amazon.busca + encodeURIComponent(termo)},
-    {id:'shopee', nome:'Shopee', logo:'logomarca-Shopee.jpg?v=5', url:afiliado.shopee.busca + encodeURIComponent(termo)},
-    {id:'pinterest', nome:'Pinterest', logo:'logomarca-pinterest.png?v=5', url:afiliado.pinterest.busca + encodeURIComponent(termo)},
-    {id:'tiktok', nome:'TikTok', logo:'logomarca-tiktok.png?v=5', url:afiliado.tiktok.busca + encodeURIComponent(termo)}
+    {id:'mercadolivre', nome:'Mercado Livre', logo:'logomarca-mercadolivre.png?v=5', url: gerarUrlMercadoLivre(termo, true)},
+    {id:'magalu', nome:'Magalu', logo:'logomarca-magalu.png?v=5', url: afiliado.magalu.busca + encodeURIComponent(termo) + '/'},
+    {id:'amazon', nome:'Amazon', logo:'logomarca-amazon.jpg?v=5', url: gerarUrlAmazon(termo)},
+    {id:'shopee', nome:'Shopee', logo:'logomarca-Shopee.jpg?v=5', url: gerarUrlShopeeBusca(termo)},
+    {id:'pinterest', nome:'Pinterest', logo:'logomarca-pinterest.png?v=5', url: afiliado.pinterest.busca + encodeURIComponent(termo)},
+    {id:'tiktok', nome:'TikTok', logo:'logomarca-tiktok.png?v=5', url: afiliado.tiktok.busca + encodeURIComponent(termo)}
   ];
   lista.forEach(plat=>{
     const div = document.createElement('div');
     div.className = 'resultado-plataforma';
     div.innerHTML = `<img src="${plat.logo}"><span>Pesquisar em ${plat.nome}</span>`;
-    div.onclick = ()=> window.open(plat.url, '_blank');
+    div.onclick = ()=> window.open(plat.url, '_blank', 'noopener,noreferrer');
     resultadosDiv.appendChild(div);
   });
   const botaoHome = document.createElement('button');
@@ -215,7 +288,7 @@ EXPERIÊNCIA CYBERPUNK FUTURISTA
 </div>
 
 <div class="fachada-area">
-<img src="fachada.png?v=7" alt="Fachada BDV">
+<img src="fachada.png?v=8" alt="Fachada BDV">
 </div>
 
 <div class="buscador-container">
@@ -301,9 +374,17 @@ document.getElementById('btnLogout').addEventListener('click', async ()=>{
 document.getElementById('formCadastro').addEventListener('submit', async function(e){
   e.preventDefault();
   const nome=document.getElementById('nome').value;
+  const endereco=document.getElementById('endereco').value;
+  const rg=document.getElementById('rg').value;
+  const cpf=document.getElementById('cpf').value;
+  const celular=document.getElementById('celular').value;
   const email=document.getElementById('email').value;
   const senha=document.getElementById('senha').value;
-  const {error}=await supabaseClient.auth.signUp({email,password:senha,options:{data:{nome:nome}}});
+  const {error}=await supabaseClient.auth.signUp({
+    email,
+    password:senha,
+    options:{data:{nome,endereco,rg,cpf,celular}}
+  });
   if(error){alert('Erro no cadastro: '+error.message);return;}
   alert('Cadastro realizado com sucesso!');
   fecharCadastro();
