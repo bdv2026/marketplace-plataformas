@@ -348,3 +348,51 @@ EXPERIÊNCIA CYBERPUNK FUTURISTA
 
 <div class="botao-loja" onclick="abrirPlataforma('mercadolivre')"><img src="logomarca-mercadolivre.png?v=5"><span>Mercado Livre</span></div>
 <div class="botao-loja" onclick="abrirPlataforma('magalu')"><img src="logomarca-magalu.png?v=5"><span>Magalu</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('amazon')"><img src="logomarca-amazon.jpg?v=5"><span>Amazon</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('shopee')"><img src="logomarca-Shopee.jpg?v=5"><span>Shopee</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('pinterest')"><img src="logomarca-pinterest.png?v=5"><span>Pinterest</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('tiktok')"><img src="logomarca-tiktok.png?v=5"><span>TikTok</span></div>
+</div>
+</div>
+
+<div id="categoriasOverlay" class="overlay">
+  <div class="categorias-header">
+    <img id="catHeaderLogo" src="" alt="Logo">
+    <h2 id="catHeaderNome">Plataforma</h2>
+    <button class="btn-voltar-cat" onclick="fecharCategorias()">← Voltar às Plataformas</button>
+  </div>
+  <div id="listaCategorias" class="categorias-lista"></div>
+</div>
+
+<div id="cadastroOverlay" class="overlay" onclick="fecharCadastro()">
+  <div class="form-container" onclick="event.stopPropagation()">
+    <h2>Cadastre-se no B.D.V.</h2>
+    <form onsubmit="event.preventDefault(); alert('Cadastro enviado!'); fecharCadastro();">
+      <label>Nome Completo</label>
+      <input type="text" required placeholder="Seu nome">
+      <label>E-mail</label>
+      <input type="email" required placeholder="seu@email.com">
+      <label>Senha</label>
+      <input type="password" required placeholder="Crie uma senha">
+      <button type="submit">Criar Conta</button>
+      <button type="button" class="voltar" onclick="fecharCadastro()">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+<div id="contaOverlay" class="overlay" onclick="fecharConta()">
+  <div class="account-container" onclick="event.stopPropagation()">
+    <div id="loginArea">
+      <h2>Acessar Minha Conta</h2>
+      <p>Entre com seu e-mail cadastrado para ver seus favoritos e ofertas.</p>
+      <button class="buscador-btn" style="width:100%;margin-top:10px" onclick="fecharConta(); abrirCadastro();">Criar Nova Conta</button>
+    </div>
+    <div id="usuarioArea" style="display:none">
+      <h2 id="boasvindas">Bem-vindo!</h2>
+      <div id="dadosConta"></div>
+    </div>
+    <button class="btn-voltar-cat" style="margin-top:20px" onclick="fecharConta()">Fechar</button>
+  </div>
+</div>
+</body>
+</html>
