@@ -87,7 +87,11 @@ body{overflow:auto;height:auto;min-height:100vh;background-attachment:scroll}
 }
 </style>
 <script>
-const u = (d, c) => "https://" + d.replace(/^https?:\/\//i, "") + c;
+const u = (d, c = "") => {
+  const dominio = String(d || "").trim().replace(/^https?:\/\//i, "").replace(/^\/\//, "").replace(/\/+$/, "");
+  const caminho = String(c || "");
+  return "https://" + dominio + (caminho && !/^[/?#]/.test(caminho) ? "/" : "") + caminho;
+};
 const supabaseUrl = u("vbmxtscxcrrwslyhezwt.supabase.co", "");
 const supabaseKey = "sb_publishable_KfIOiYkJHDY8yZbs7ggFTw_hFh8nKAt";
 window.supabaseClient = null;
@@ -102,6 +106,45 @@ window.supabaseClient = null;
   };
   document.head.appendChild(s);
 })();
+
+let supabaseClientPromise = null;
+function aguardarSupabaseClient(){
+  if(window.supabaseClient) return Promise.resolve(window.supabaseClient);
+  if(supabaseClientPromise) return supabaseClientPromise;
+  supabaseClientPromise = new Promise((resolve, reject)=>{
+    let tentativas = 0;
+    const timer = setInterval(()=>{
+      if(window.supabaseClient){
+        clearInterval(timer);
+        resolve(window.supabaseClient);
+      }else if(++tentativas >= 100){
+        clearInterval(timer);
+        supabaseClientPromise = null;
+        reject(new Error("Não foi possível carregar o Supabase. Verifique sua conexão e tente novamente."));
+      }
+    }, 100);
+  });
+  return supabaseClientPromise;
+}
+
+function mensagemErroAuth(error){
+  const mensagem = String(error?.message || "");
+  if(/invalid login credentials/i.test(mensagem)) return "E-mail ou senha inválidos.";
+  if(/user already registered|already been registered/i.test(mensagem)) return "Este e-mail já está cadastrado.";
+  if(/password should be at least/i.test(mensagem)) return "A senha precisa ter pelo menos 6 caracteres.";
+  if(/email not confirmed/i.test(mensagem)) return "Confirme seu e-mail antes de entrar.";
+  return mensagem || "Ocorreu um erro. Tente novamente.";
+}
+
+function escaparHtml(valor){
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[caractere]);
+}
 
 const afiliado = {
   mercadolivre: { linkBase: u("meli.la", "/2qu3xa4"), mattTool: "", mattWord: "", busca: u("https://mercadolivre.com.br", "/") },
@@ -153,9 +196,12 @@ let plataformaAtual = null;
 
 function abrirPlataforma(id){
   plataformaAtual = plataformas[id];
+  if(!plataformaAtual) return;
   document.getElementById('catHeaderNome').innerText = "Você está na plataforma " + plataformaAtual.nome;
-  document.getElementById('catHeaderLogo').src = plataformaAtual.logo;
-  document.getElementById('catHeaderLogo').style.display='block';
+  const catHeaderLogo = document.getElementById('catHeaderLogo');
+  catHeaderLogo.src = plataformaAtual.logo;
+  catHeaderLogo.alt = plataformaAtual.nome;
+  catHeaderLogo.style.display='block';
   const lista = document.getElementById('listaCategorias');
   lista.innerHTML = "";
   plataformaAtual.cats.forEach(cat=>{
@@ -199,16 +245,77 @@ function abrirMenuMobile(){document.getElementById('drawerMobile').style.display
 function fecharMenuMobile(){document.getElementById('drawerMobile').style.display='none'}
 function abrirCadastro(){document.getElementById('cadastroOverlay').style.display='flex';fecharMenuMobile()}
 function fecharCadastro(){document.getElementById('cadastroOverlay').style.display='none'}
+
+async function realizarCadastro(event){
+  event.preventDefault();
+  const nome = document.getElementById('cadastroNome').value.trim();
+  const email = document.getElementById('cadastroEmail').value.trim();
+  const password = document.getElementById('cadastroSenha').value;
+  try{
+    const supabaseClient = await aguardarSupabaseClient();
+    const {data, error} = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {data: {nome}}
+    });
+    if(error) throw error;
+    fecharCadastro();
+    if(data.session){
+      alert('Cadastro realizado com sucesso!');
+      await abrirConta();
+    }else{
+      alert('Cadastro enviado! Verifique seu e-mail para confirmar a conta.');
+    }
+  }catch(error){
+    alert(mensagemErroAuth(error));
+  }
+}
+
+async function realizarLogin(event){
+  event.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginSenha').value;
+  try{
+    const supabaseClient = await aguardarSupabaseClient();
+    const {error} = await supabaseClient.auth.signInWithPassword({email, password});
+    if(error) throw error;
+    document.getElementById('loginSenha').value = '';
+    await abrirConta();
+  }catch(error){
+    alert(mensagemErroAuth(error));
+  }
+}
+
+async function realizarLogout(){
+  try{
+    const supabaseClient = await aguardarSupabaseClient();
+    const {error} = await supabaseClient.auth.signOut();
+    if(error) throw error;
+    document.getElementById('loginArea').style.display='block';
+    document.getElementById('usuarioArea').style.display='none';
+    document.getElementById('dadosConta').innerHTML='';
+    document.getElementById('loginSenha').value='';
+  }catch(error){
+    alert(mensagemErroAuth(error));
+  }
+}
+
 async function abrirConta(){
   document.getElementById('contaOverlay').style.display='flex';fecharMenuMobile();
-  if(!window.supabaseClient) return;
-  const {data:{user}} = await window.supabaseClient.auth.getUser();
-  if(user){
-    document.getElementById('loginArea').style.display='none';
-    document.getElementById('usuarioArea').style.display='block';
-    document.getElementById('boasvindas').innerText="Bem-vindo, "+(user.user_metadata?.nome||"Usuário")+"!";
-    document.getElementById('dadosConta').innerHTML=`<div class="info">Nome: ${user.user_metadata?.nome||"-"}</div><div class="info">E-mail: ${user.email||"-"}</div>`;
-  }else{
+  try{
+    const supabaseClient = await aguardarSupabaseClient();
+    const {data:{user}, error} = await supabaseClient.auth.getUser();
+    if(error) throw error;
+    if(user){
+      document.getElementById('loginArea').style.display='none';
+      document.getElementById('usuarioArea').style.display='block';
+      document.getElementById('boasvindas').innerText="Bem-vindo, "+(user.user_metadata?.nome||"Usuário")+"!";
+      document.getElementById('dadosConta').innerHTML=`<div class="info">Nome: ${escaparHtml(user.user_metadata?.nome||"-")}</div><div class="info">E-mail: ${escaparHtml(user.email||"-")}</div>`;
+    }else{
+      document.getElementById('loginArea').style.display='block';
+      document.getElementById('usuarioArea').style.display='none';
+    }
+  }catch(error){
     document.getElementById('loginArea').style.display='block';
     document.getElementById('usuarioArea').style.display='none';
   }
@@ -231,11 +338,12 @@ function realizarBusca(){
   lista.forEach(plat=>{
     const div = document.createElement('div');
     div.className = 'resultado-plataforma';
-    div.innerHTML = `<img src="${plat.logo}"><span>Pesquisar em ${plat.nome}</span>`;
+    div.innerHTML = `<img src="${plat.logo}" alt="${plat.nome}"><span>Pesquisar em ${plat.nome}</span>`;
     div.onclick = ()=> window.open(plat.url, '_blank', 'noopener,noreferrer');
     resultadosDiv.appendChild(div);
   });
   const botaoHome = document.createElement('button');
+  botaoHome.type = 'button';
   botaoHome.className = 'btn-home-busca';
   botaoHome.innerText = '⌂ Voltar para página inicial';
   botaoHome.onclick = voltarHome;
@@ -245,11 +353,11 @@ function realizarBusca(){
 </script>
 </head>
 <body>
-<button id="btnMenuMobile" onclick="abrirMenuMobile()">⋮</button>
+<button type="button" id="btnMenuMobile" onclick="abrirMenuMobile()">⋮</button>
 <div id="drawerMobile" onclick="fecharMenuMobile()">
 <div class="drawer-bg"></div>
 <div class="drawer-content" onclick="event.stopPropagation()">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Menu</h3><button onclick="fecharMenuMobile()" style="background:none;border:none;color:#fff;font-size:22px">✕</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Menu</h3><button type="button" onclick="fecharMenuMobile()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">✕</button></div>
 <div class="bloco" onclick="abrirCadastro()">CADASTRE-SE AQUI</div>
 <div class="bloco" onclick="abrirConta()">MINHA CONTA</div>
 <div class="bloco-unico">MILHÕES DE PRODUTOS DISPONÍVEIS<br>SHOPPING VIRTUAL IMERSIVO<br>EXPERIÊNCIA CYBERPUNK FUTURISTA</div>
@@ -268,36 +376,36 @@ function realizarBusca(){
 <div class="buscador-titulo">🔍 BUSCAR PRODUTO</div>
 <div class="buscador-input-area">
 <input type="text" id="campoBusca" class="buscador-input" placeholder="Digite o produto...">
-<button class="buscador-btn" onclick="realizarBusca()">IR</button>
+<button type="button" class="buscador-btn" onclick="realizarBusca()">IR</button>
 </div>
 </div>
 <div id="buscadorResultados" class="buscador-resultados"></div>
-<div class="botao-loja" onclick="abrirPlataforma('mercadolivre')"><img src="logomarca-mercadolivre.png?v=5"><span>Mercado Livre</span></div>
-<div class="botao-loja" onclick="abrirPlataforma('magalu')"><img src="logomarca-magalu.png?v=5"><span>Magalu</span></div>
-<div class="botao-loja" onclick="abrirPlataforma('amazon')"><img src="logomarca-amazon.jpg?v=5"><span>Amazon</span></div>
-<div class="botao-loja" onclick="abrirPlataforma('shopee')"><img src="logomarca-Shopee.jpg?v=5"><span>Shopee</span></div>
-<div class="botao-loja" onclick="abrirPlataforma('pinterest')"><img src="logomarca-pinterest.png?v=5"><span>Pinterest</span></div>
-<div class="botao-loja" onclick="abrirPlataforma('tiktok')"><img src="logomarca-tiktok.png?v=5"><span>TikTok</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('mercadolivre')"><img src="logomarca-mercadolivre.png?v=5" alt="Mercado Livre"><span>Mercado Livre</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('magalu')"><img src="logomarca-magalu.png?v=5" alt="Magalu"><span>Magalu</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('amazon')"><img src="logomarca-amazon.jpg?v=5" alt="Amazon"><span>Amazon</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('shopee')"><img src="logomarca-Shopee.jpg?v=5" alt="Shopee"><span>Shopee</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('pinterest')"><img src="logomarca-pinterest.png?v=5" alt="Pinterest"><span>Pinterest</span></div>
+<div class="botao-loja" onclick="abrirPlataforma('tiktok')"><img src="logomarca-tiktok.png?v=5" alt="TikTok"><span>TikTok</span></div>
 </div>
 </div>
 <div id="categoriasOverlay" class="overlay">
   <div class="categorias-header">
-    <img id="catHeaderLogo" src="" alt="Logo">
+    <img id="catHeaderLogo" src="" alt="Logo" style="display:none;margin:0 auto">
     <h2 id="catHeaderNome">Plataforma</h2>
-    <button class="btn-voltar-cat" onclick="fecharCategorias()">← Voltar às Plataformas</button>
+    <button type="button" class="btn-voltar-cat" onclick="fecharCategorias()">← Voltar às Plataformas</button>
   </div>
   <div id="listaCategorias" class="categorias-lista"></div>
 </div>
 <div id="cadastroOverlay" class="overlay" onclick="fecharCadastro()">
   <div class="form-container" onclick="event.stopPropagation()">
     <h2>Cadastre-se no B.D.V.</h2>
-    <form onsubmit="event.preventDefault(); alert('Cadastro enviado!'); fecharCadastro();">
-      <label>Nome Completo</label>
-      <input type="text" required placeholder="Seu nome">
-      <label>E-mail</label>
-      <input type="email" required placeholder="seu@email.com">
-      <label>Senha</label>
-      <input type="password" required placeholder="Crie uma senha">
+    <form onsubmit="realizarCadastro(event)">
+      <label for="cadastroNome">Nome Completo</label>
+      <input type="text" id="cadastroNome" required placeholder="Seu nome" autocomplete="name">
+      <label for="cadastroEmail">E-mail</label>
+      <input type="email" id="cadastroEmail" required placeholder="seu@email.com" autocomplete="email">
+      <label for="cadastroSenha">Senha</label>
+      <input type="password" id="cadastroSenha" required placeholder="Crie uma senha" autocomplete="new-password">
       <button type="submit">Criar Conta</button>
       <button type="button" class="voltar" onclick="fecharCadastro()">Cancelar</button>
     </form>
@@ -308,15 +416,20 @@ function realizarBusca(){
     <div id="loginArea">
       <h2>Acessar Minha Conta</h2>
       <p>Entre com seu e-mail cadastrado para ver seus favoritos e ofertas.</p>
-      <button class="buscador-btn" style="width:100%;margin-top:10px" onclick="fecharConta(); abrirCadastro();">Criar Nova Conta</button>
+      <form onsubmit="realizarLogin(event)">
+        <input type="email" id="loginEmail" class="buscador-input" style="width:100%;margin-top:10px" required placeholder="seu@email.com" autocomplete="email">
+        <input type="password" id="loginSenha" class="buscador-input" style="width:100%;margin-top:10px" required placeholder="Sua senha" autocomplete="current-password">
+        <button type="submit" class="buscador-btn" style="width:100%;margin-top:10px">Entrar</button>
+      </form>
+      <button type="button" class="buscador-btn" style="width:100%;margin-top:10px" onclick="fecharConta(); abrirCadastro();">Criar Nova Conta</button>
     </div>
     <div id="usuarioArea" style="display:none">
       <h2 id="boasvindas">Bem-vindo!</h2>
       <div id="dadosConta"></div>
+      <button type="button" class="btn-voltar-cat" style="margin-top:20px" onclick="realizarLogout()">Sair</button>
     </div>
-    <button class="btn-voltar-cat" style="margin-top:20px" onclick="fecharConta()">Fechar</button>
+    <button type="button" class="btn-voltar-cat" style="margin-top:20px" onclick="fecharConta()">Fechar</button>
   </div>
 </div>
 </body>
 </html>
-
